@@ -49,7 +49,7 @@ Each source keeps its own terms; please follow them when you reuse these files.
 |---|---|
 | `SZAC_v1.4.1_log_2km_1to99percentile.tif`, `ozflux_sites.csv`, `ozflux_sites_emissivity.csv`, `bom_sites.csv` | Calculated or compiled by the authors, [MIT](../LICENSE) with the code. The emissivity values come from the UW Baseline Fit Emissivity Database |
 | `20150127…-HIMAWARI8-AHI.nc` and the files `ABOM_*` in `demo_himawari8/` | [Bureau of Meteorology Satellite Products](https://doi.org/10.25914/61A609F9E7FFA), NCI Australia, CC BY 4.0; the disclaimer in the attributes of each file applies |
-| `S_NWC_CMA_*` in `demo_himawari8/` | [Bureau of Meteorology Satellite Derived Products](https://doi.org/10.25914/5QRS-QB54), NCI Australia, calculated with software of the EUMETSAT NWC SAF; EUMETSAT user policy, as stated in the files |
+| `S_NWC_CMA_*` in `demo_himawari8/` | [Himawari 8/9 Cloud Mask](https://doi.org/10.25914/az79-5z81), Bureau of Meteorology, NCI Australia, CC BY 4.0; calculated from Himawari data of the Japan Meteorological Agency with software of the EUMETSAT NWC SAF |
 | `demo_lst_series_20190914.tif`, and the image in `demo/reference/` | [Himawari-ANU LST](https://doi.org/10.25901/1hww-x877), TERN, CC BY 4.0 |
 | `UW_baseline_fit_emis/` | Reprojected and averaged by the authors from the UW Baseline Fit Emissivity Database; please cite Seemann et al. (2008) |
 | `ozflux_longwave_radiation/` | Extracted from the Level 3 files of [OzFlux](https://ozflux.org.au/); the data policy of OzFlux applies |

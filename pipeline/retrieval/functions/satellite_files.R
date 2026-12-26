@@ -3,7 +3,7 @@
 # Objective: Find the four satellite files of one time step on disk, and download the missing ones from the public data server of the National Computational Infrastructure (NCI).
 # Author: Yi Yu (with assistance from Claude)
 # Created: 2026-12-26
-# Last updated: 2026-12-26
+# Last updated: 2026-12-27
 # Inputs: None; retrieve_himawari_lst.R and demo/demo.R source this file and pass the folder of the satellite files.
 # Outputs: Functions only; list_inputs() stores downloaded files in that folder.
 # Usage: source("pipeline/retrieval/functions/satellite_files.R")
@@ -11,7 +11,7 @@
 
 # The data server of the NCI needs no account. It holds the observations in
 # the collection ra22 (https://doi.org/10.25914/61A609F9E7FFA) and the cloud
-# masks in the collection rv74 (https://doi.org/10.25914/5QRS-QB54). Both come
+# masks in the collection rv74 (https://doi.org/10.25914/az79-5z81). Both come
 # from the Bureau of Meteorology.
 NCI_SERVER   <- "https://thredds.nci.org.au/thredds/fileServer"
 OBSERVATIONS <- "ra22/satellite-products/arc/obs/himawari-ahi/fldk/latest"

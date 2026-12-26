@@ -9,6 +9,22 @@ authors:
 repository-code: "https://github.com/yuyi13/Himawari-ANU"
 license: MIT
 doi: "10.5281/zenodo.10929485"
+version: 2.0.0
+date-released: "2026-12-27"
+abstract: >-
+  This repository accompanies Yu et al. (2024) in Remote Sensing of Environment.
+  The daytime land surface temperature (LST) of the geostationary satellite
+  Himawari-8 departs from the LST of the polar-orbiting MODIS sensors by several
+  kelvin, and the size of this difference changes with the solar zenith angle.
+  The study describes this cross-sensor inconsistency with one coefficient for
+  every 2 km pixel of Australia and removes it from the Himawari-8 LST. The
+  resulting Himawari-ANU collection gives the LST of the continent every
+  10 minutes since July 2015. The repository holds a runnable demonstration, a
+  pipeline that retrieves the LST of a chosen period from public satellite
+  files, the scripts that fitted the calibration, the files of the 19 figures
+  and the supplementary tables of the paper, and the scripts of the analyses.
+  The bundled satellite files, emissivity maps and tower data keep the licences
+  of their providers.
 keywords:
   - land surface temperature
   - Himawari-8

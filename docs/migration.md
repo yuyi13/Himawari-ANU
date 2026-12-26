@@ -1,6 +1,6 @@
 # Path changes of December 2026
 
-In December 2026 the repository moved to the RECAP layout: unnumbered top-level folders, one `pipeline/` folder for the calibration and the retrieval, a demo in two steps, one file per figure, and generated files kept out of Git. The last commit with the earlier layout is [`2f7e9cb`](https://github.com/yuyi13/Himawari-ANU/tree/2f7e9cbeac16208ad3f6e32a6d5d412f9026c7f6); every file named below can still be read there.
+In December 2026 the repository moved to the RECAP layout: unnumbered top-level folders, one `pipeline/` folder for the calibration and the retrieval, a demo in two steps, one file per figure, and generated files kept out of Git. Version 2.0.0 is the first release with this layout; version 1.0.0 of April 2024 has the earlier one. The last commit with the earlier layout is [`2f7e9cb`](https://github.com/yuyi13/Himawari-ANU/tree/2f7e9cbeac16208ad3f6e32a6d5d412f9026c7f6); every file named below can still be read there.
 
 | Before | Now | Note |
 |---|---|---|

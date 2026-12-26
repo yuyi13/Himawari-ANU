@@ -35,8 +35,8 @@ Git ignores the two default folders `inputs/` and `outputs/`.
 |---|---|---|
 | Satellite files | 100 MB | 14 GB |
 | Download at 4 MB per second | 25 seconds | 1 hour |
-| Calculation on an Apple silicon Mac, with 1.4 GB of memory | 2 seconds | 5 minutes |
-| Images | 3 MB | 0.4 GB |
+| Calculation on an Apple silicon Mac | 2 seconds, 1.4 GB of memory | 2 to 5 minutes, 2.0 GB of memory |
+| Images | 3 to 4 MB | 0.4 to 0.6 GB |
 
 The times come from the tests described below. Finished images are kept, so the same command continues a run that stopped. A time step with a missing satellite file gets no image, and the script reports it. Every day has two such gaps, at 02:40 and 14:40 UTC, when the satellite takes no image of the full disk.
 
@@ -48,12 +48,12 @@ The NCI keeps the files in two public collections:
 |---|---|---|
 | Brightness temperatures of bands 14 (11.2 µm) and 15 (12.4 µm) | `<YYYYMMDDHHMM>00-P1S-ABOM_OBS_B{14,15}-PRJ_GEOS141_2000-HIMAWARI{8,9}-AHI.nc` | `ra22`, [Bureau of Meteorology Satellite Products](https://doi.org/10.25914/61A609F9E7FFA) |
 | Solar zenith angle | `<YYYYMMDDHHMM>00-P1S-ABOM_GEOM_SOLAR-PRJ_GEOS141_2000-HIMAWARI{8,9}-AHI.nc` | `ra22` |
-| Cloud mask | `S_NWC_CMA_HIMA0{8,9}_HIMA-N-NR_<YYYYMMDD>T<HHMM>00Z.nc` | `rv74`, [Bureau of Meteorology Satellite Derived Products](https://doi.org/10.25914/5QRS-QB54) |
+| Cloud mask | `S_NWC_CMA_HIMA0{8,9}_HIMA-N-NR_<YYYYMMDD>T<HHMM>00Z.nc` | `rv74`, [Himawari 8/9 Cloud Mask](https://doi.org/10.25914/az79-5z81) |
 
 - **Period.** Both collections start in July 2015. On 26 December 2026 the server held the observations until the end of October 2026 and the cloud masks until the end of April 2026. The retrieval needs both.
 - **Satellite.** The script takes Himawari-8 until 13 December 2022, 04:50 UTC, and Himawari-9 afterwards, as the [public LST collection](https://doi.org/10.25901/1hww-x877) does. The coefficients were fitted to Himawari-8 and serve both satellites.
 - **Own files.** `--input` may name a folder that holds the files side by side or in the folders of the archive, `YYYY/MM/DD/HHMM/` for the observations and `YYYY/MM/DD/` for the cloud masks.
-- **Licences.** `ra22` is published under CC BY 4.0. The licences of `rv74` vary by product, up to a non-commercial one (CC BY-NC 4.0), and the cloud masks carry a copyright note of EUMETSAT. Please follow them when you use or pass on the files.
+- **Licences.** The NCI publishes both the observations and the cloud masks under CC BY 4.0. The Bureau of Meteorology calculated the cloud masks from Himawari data of the Japan Meteorological Agency with software of the EUMETSAT NWC SAF. Please name these sources when you use or pass on the files.
 
 Emissivity, view angles and coefficients come from [`ancillary/`](../ancillary/).
 
@@ -72,10 +72,12 @@ Each image is a GeoTIFF with the LST in K, named `<YYYYMMDDHHMM>00_AHI_ANU_LSTv1
 
 The images were compared value by value in December 2026, with R 4.5 and `terra` 1.8.93 on an Apple silicon Mac:
 
-- **1 January 2016, 00:00 and 00:10 UTC** (files of the first release in 2024): no difference from the images of that release.
+- **1 January 2016, 00:00 and 00:10 UTC** (files of version 1.0.0): no difference from the images of that version.
 - **14 September 2019, 04:00 UTC** (files in this repository), **20 December 2019**, every two hours from 00:00 to 10:00 UTC, **13 December 2022, 05:00 UTC**, the first time step of Himawari-9, and **15 July 2024, 02:00 and 14:00 UTC** (files downloaded by the script): the same gaps as the [public LST collection](https://doi.org/10.25901/1hww-x877) and no difference above 0.005 K, which is the rounding of the collection.
 
-A complete day in one run and other operating systems have not been tested.
+- **A whole day in one run**: 142 time steps, each with a copy of the files in this repository, took 2 minutes and gave 142 equal images. The script reported the two daily gaps.
+
+A whole day of downloaded files and other operating systems have not been tested.
 
 ## Method
 
