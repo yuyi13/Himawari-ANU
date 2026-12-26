@@ -1,0 +1,75 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the article listed under preferred-citation."
+title: "Himawari-ANU: calibration, retrieval and evaluation of a land surface temperature collection for Australia"
+type: software
+authors:
+  - family-names: Yu
+    given-names: Yi
+    orcid: "https://orcid.org/0000-0002-1140-2713"
+repository-code: "https://github.com/yuyi13/Himawari-ANU"
+license: MIT
+doi: "10.5281/zenodo.10929485"
+keywords:
+  - land surface temperature
+  - Himawari-8
+  - geostationary satellite
+  - split-window algorithm
+  - solar zenith angle
+  - calibration
+  - MODIS
+  - VIIRS
+  - OzFlux
+preferred-citation:
+  type: article
+  title: "Solar zenith angle-based calibration of Himawari-8 land surface temperature for correcting diurnal retrieval error characteristics"
+  authors:
+    - family-names: Yu
+      given-names: Yi
+      orcid: "https://orcid.org/0000-0002-1140-2713"
+    - family-names: Renzullo
+      given-names: Luigi J.
+      orcid: "https://orcid.org/0000-0003-3056-4109"
+    - family-names: McVicar
+      given-names: Tim R.
+      orcid: "https://orcid.org/0000-0002-0877-8285"
+    - family-names: Van Niel
+      given-names: Thomas G.
+      orcid: "https://orcid.org/0000-0001-8445-5448"
+    - family-names: Cai
+      given-names: Dejun
+      orcid: "https://orcid.org/0000-0002-9405-5189"
+    - family-names: Tian
+      given-names: Siyuan
+      orcid: "https://orcid.org/0000-0002-7688-0249"
+    - family-names: Ma
+      given-names: Yichuan
+      orcid: "https://orcid.org/0000-0003-2152-6506"
+  journal: "Remote Sensing of Environment"
+  volume: 308
+  start: "114176"
+  year: 2024
+  doi: "10.1016/j.rse.2024.114176"
+references:
+  - type: data
+    title: "Land Surface Temperature (Split-window Algorithm with Solar Zenith Angle-based Calibration) for Himawari-8/9 (HIM_SUR_LST)"
+    authors:
+      - family-names: Yu
+        given-names: Yi
+      - family-names: Renzullo
+        given-names: Luigi
+      - family-names: McVicar
+        given-names: Tim
+      - family-names: Van Niel
+        given-names: Thomas
+      - family-names: Cai
+        given-names: Dejun
+      - family-names: Tian
+        given-names: Siyuan
+      - family-names: Ma
+        given-names: Yichuan
+    publisher:
+      name: Terrestrial Ecosystem Research Network
+    version: "1.0"
+    year: 2024
+    license: CC-BY-4.0
+    doi: "10.25901/1hww-x877"
