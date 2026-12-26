@@ -6,6 +6,24 @@ authors:
   - family-names: Yu
     given-names: Yi
     orcid: "https://orcid.org/0000-0002-1140-2713"
+  - family-names: Renzullo
+    given-names: Luigi J.
+    orcid: "https://orcid.org/0000-0003-3056-4109"
+  - family-names: McVicar
+    given-names: Tim R.
+    orcid: "https://orcid.org/0000-0002-0877-8285"
+  - family-names: Van Niel
+    given-names: Thomas G.
+    orcid: "https://orcid.org/0000-0001-8445-5448"
+  - family-names: Cai
+    given-names: Dejun
+    orcid: "https://orcid.org/0000-0002-9405-5189"
+  - family-names: Tian
+    given-names: Siyuan
+    orcid: "https://orcid.org/0000-0002-7688-0249"
+  - family-names: Ma
+    given-names: Yichuan
+    orcid: "https://orcid.org/0000-0003-2152-6506"
 repository-code: "https://github.com/yuyi13/Himawari-ANU"
 license: MIT
 doi: "10.5281/zenodo.10929485"
