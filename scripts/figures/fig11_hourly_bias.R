@@ -1,99 +1,61 @@
-# ################################################################
-# objective:   generate hourly bias plots against in-situ
-# author:      Yi Yu (yi.yu.phd@gmail.com)
-# last update: 2024-03-05
-# no runable code here, just for reference
-##################################################################
+#!/usr/bin/env Rscript
+# Script: fig11_hourly_bias.R
+# Objective: Draw Fig. 11: box plots of the bias of four Himawari-8 LST products against the in-situ LST of 20 towers, by hour of the day.
+# Author: Yi Yu (with assistance from Claude)
+# Created: Unknown
+# Last updated: 2026-12-24
+# Inputs: scripts/figures/source_data/fig11_hourly_bias.csv
+# Outputs: scripts/figures/outputs/fig11_hourly_bias.png
+# Usage: Rscript scripts/figures/fig11_hourly_bias.R
+# Dependencies: base R
 
-path0 = '/g/data/os22/users/yu/himawari/evaluations/modis/'
-path1 = '/g/data/os22/users/yu/himawari/evaluations/anu_baseline_for_fitting_updated/'
-path2 = '/g/data/os22/users/yu/himawari/evaluations/anu_v1.4.1/'
-path3 = '/g/data/os22/users/yu/himawari/evaluations/copernicus/'
+script_file <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])
+# R writes a space in the path of the script as ~+~.
+script_file <- gsub("~+~", " ", script_file, fixed = TRUE)
+source(file.path(dirname(normalizePath(script_file)), "figure_utils.R"))
 
-# site lats and lons
-ozfluxLL = read.csv('/g/data/os22/users/yu/himawari/0_code/OzFluxSites_LatLon.csv')
+# Size of the figure and edges of the panel in pixels from the top-left corner.
+PAGE  <- c(3140, 1165)
+PANEL <- c(left = 118, right = 3133, top = 6, bottom = 1060)
 
-# drop HowardSprings and Litchfield
-dropped_rows = which(ozfluxLL$sitename == 'HowardSprings' | ozfluxLL$sitename == 'Litchfield')
-ozfluxLL = ozfluxLL[-dropped_rows,]
+# Horizontal shift of the four boxes of an hour.
+OFFSETS <- c(baseline = -0.2, chiba = 0, copernicus = 0.2, anu_szac = 0.4)
 
-# nrow: site number; ncol: hour
-global_df_anu = data.frame(matrix(nrow=20,ncol=24))
-colnames(global_df_anu) = 0:23
-global_df_chiba = global_df_v1.4.1 = global_df_cop = global_df_anu
+hourly_bias <- utils::read.csv(source_data_path("fig11_hourly_bias.csv"), stringsAsFactors = FALSE)
+colours     <- product_colours(0.7)
 
-TOIs =  seq(ISOdatetime(2016,1,1,1,0,0,tz='GMT'),ISOdatetime(2020,12,31,23,0,0,tz='GMT'),3600)
+draw_figure <- function() {
+  open_box(PANEL, PAGE)
+  plot.new()
+  plot.window(xlim = c(-0.7, 23.3), ylim = c(-8, 12))
+  box(lwd = 3)
 
-for (k in 1:nrow(ozfluxLL)){
+  # One box per hour holds the mean bias of the 20 towers.
+  for (product in names(OFFSETS)) {
+    values <- hourly_bias[hourly_bias$product == product, ]
+    boxplot(
+      bias_k ~ hour,
+      data = values, at = 0:23 + OFFSETS[[product]], add = TRUE, axes = FALSE, ann = FALSE,
+      col = colours[[product]], boxwex = 0.25, lwd = 1.6, cex = 1.6
+    )
+  }
+  abline(h = 0, lty = 2, lwd = 3)
 
-    data0 = read.csv(paste0(path0, ozfluxLL$sitename[k], '_extracted_data.csv'))
-    data1 = read.csv(paste0(path1, ozfluxLL$sitename[k], '_extracted_data.csv'))
-    data2 = read.csv(paste0(path2, ozfluxLL$sitename[k], '_extracted_data.csv'))
-    data3 = read.csv(paste0(path3, ozfluxLL$sitename[k], '_extracted_data.csv'))
+  axis(1, at = 0:23 + OFFSETS[["baseline"]], labels = 0:23, cex.axis = text_cex(47), lwd = 0, mgp = c(3, 1.9, 0), gap.axis = 0)
+  axis(2, at = c(-5, 0, 5, 10), cex.axis = text_cex(47), lwd = 1.6, mgp = c(3, 1.6, 0))
 
-    # combine different dataframes
-    df = cbind(data1, data2[,'anu_v1.4.1'], data3[,'copernicus'])
-    colnames(df)[6:7] = c('anu_v1.4.1', 'copernicus')
-    
-    # need formatted time
-    standard_time = TOIs; attr(standard_time, 'tzone') = ozfluxLL$standard_timezone[k]
-    df$local_time = standard_time
-    df = na.omit(df)
+  open_overlay(PAGE)
+  text(28, mean(PANEL[3:4]), labels = "Bias (K)", srt = 90, cex = text_cex(53))
+  text(mean(PANEL[1:2]), 1135, labels = "Hour of the day in local standard time (h)", cex = text_cex(53))
 
-    # test if the time is continous
-    # time_diff = diff(as.POSIXct(df$local_time), 1, 1)
-    # which(time_diff == 0)
+  # Hours with a value of all products and of the tower.
+  n_hours <- sum(hourly_bias$n_hours[hourly_bias$product == "baseline"])
+  text(290, 106, labels = paste("Sample number:", format(n_hours, big.mark = ",")), adj = c(0, 0.5), cex = text_cex(53))
 
-    # calc the hourly difference for everyday
-    df_diff_anu = data.frame(local_time = as.numeric(format(df$local_time, '%H')), 
-                            diff = df$anu - df$flux)
-    
-    df_diff_chiba = data.frame(local_time = as.numeric(format(df$local_time, '%H')), 
-                            diff = df$chiba - df$flux)
-    
-    df_diff_v1.4.1 = data.frame(local_time = as.numeric(format(df$local_time, '%H')),
-                            diff = df$anu_v1.4.1 - df$flux)
-
-    df_diff_cop = data.frame(local_time = as.numeric(format(df$local_time, '%H')),
-                            diff = df$copernicus - df$flux)
-
-    # group by hour for the period of 2016-2020
-    for (t in 0:23){
-
-        select_df_anu = with(df_diff_anu, df_diff_anu[local_time == t,])
-        global_df_anu[k,t+1] = mean(select_df_anu$diff)
-
-        select_df_chiba = with(df_diff_chiba, df_diff_chiba[local_time == t,])
-        global_df_chiba[k,t+1] = mean(select_df_chiba$diff)
-
-        select_df_v1.4.1 = with(df_diff_v1.4.1, df_diff_v1.4.1[local_time == t,])
-        global_df_v1.4.1[k,t+1] = mean(select_df_v1.4.1$diff)
-
-        select_df_cop = with(df_diff_cop, df_diff_cop[local_time == t,])
-        global_df_cop[k,t+1] = mean(select_df_cop$diff)
-    }
+  key_x <- c(2135, 2581, 2135, 2581)
+  key_y <- c(104, 104, 218, 218)
+  points(key_x, key_y, pch = 15, col = product_colours(0.8), cex = 5.4)
+  text(key_x + 57, key_y, labels = c("Baseline", "Chiba", "Copernicus", SZAC_LABEL), adj = c(0, 0.5), cex = text_cex(53))
 }
 
-## ***** Here to plot all four data *****
-## https://stackoverflow.com/questions/14604439/plot-multiple-boxplot-in-one-graph
-
-library(ggsci)
-SCICOL = pal_nejm('default', alpha=0.7)(5)
-
-png('/g/data/os22/users/yu/himawari/figures/hourly_err_2016-2020.png', height = 800, width = 2000)
-
-boxplot(global_df_anu, cex.axis = 2.5, boxfill=SCICOL[1], ylim=c(-8,12), 
-        boxwex=0.25, at = 0:23 - 0.2) # shift these left by -0.3
-
-boxplot(global_df_chiba, xaxt = 'n', yaxt = 'n', add = TRUE, boxfill=SCICOL[2], 
-        boxwex=0.25, at = 0:23) # position unchanged
-
-boxplot(global_df_cop, xaxt = 'n', yaxt = 'n', add = TRUE, boxfill=SCICOL[3],
-        boxwex=0.25, at = 0:23 + 0.2) # shift to the right by +0.3
-
-boxplot(global_df_v1.4.1, xaxt = 'n', yaxt = 'n', add = TRUE, boxfill=SCICOL[5],
-        boxwex=0.25, at = 0:23 + 0.4) # shift to the right by +0.6
-
-abline(h=0, col='black', lty=2, lwd = 2)
-
-dev.off()
+save_png("fig11_hourly_bias.png", width = PAGE[1], height = PAGE[2], draw = draw_figure)
