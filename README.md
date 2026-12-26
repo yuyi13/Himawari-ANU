@@ -200,7 +200,7 @@ When you use the LST, please also cite the collection with the DOI above.
 
 ### Conference paper
 
-> Yu, Y., Renzullo, L. J., McVicar, T. R., Van Niel, T. G., Cai, D. and Tian, S., 2023. Himawari-ANU: A recalibrated geostationary land surface temperature dataset based on MODIS spatiotemporal characteristics. *AGU Fall Meeting*, San Francisco, 11–15 December 2023. https://doi.org/10.22541/essoar.171269611.14193436/v1
+> Yu, Y., Renzullo, L. J., McVicar, T. R., Van Niel, T. G., Cai, D. and Tian, S., 2023. Himawari-ANU: A recalibrated geostationary land surface temperature dataset based on MODIS spatiotemporal characteristics. *AGU Fall Meeting*, San Francisco, 11–15 December 2023. https://doi.org/10.22541/essoar.171269611.14193436/v2
 
 ## References
 
