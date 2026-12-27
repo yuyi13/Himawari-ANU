@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the article listed under preferred-citation."
-title: "Himawari-ANU: calibration, retrieval and evaluation of a land surface temperature collection for Australia"
+title: "Himawari-ANU: Retrieval, calibration and evaluation of a land surface temperature collection for Australia"
 type: software
 authors:
   - family-names: Yu
